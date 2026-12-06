@@ -6,7 +6,7 @@ A backend RESTful application for a Job Portal built with Spring Boot, Spring Da
 
 ## 🛠 Tech Stack
 
-- **Language:** Java 21
+- **Language:** Java 17
 - **Framework:** Spring Boot 3.3.5
 - **Security:** Spring Security
 - **Persistence:** Spring Data JPA / Hibernate
@@ -20,7 +20,7 @@ A backend RESTful application for a Job Portal built with Spring Boot, Spring Da
 
 ### Prerequisites
 
-- Java 21 or higher installed
+- Java 17 or higher installed
 - MySQL Server installed and running
 - Git
 
@@ -37,7 +37,6 @@ Copy `.env.example` to configure custom environment variables if needed:
 - `DB_URL`: JDBC connection URL (default: `jdbc:mysql://localhost:3306/job_portal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC`)
 - `DB_USER`: database username (default: `root`)
 - `DB_PASSWORD`: your MySQL password (required, no default)
-
 ---
 
 ## 📦 Build & Run
@@ -63,3 +62,80 @@ The server will start on port `8081` by default.
 | Method | Endpoint       | Description                     | Access |
 | ------ | -------------- | ------------------------------- | ------ |
 | `GET`  | `/api/health`  | Application health check status | Public |
+
+---
+
+## 🗄️ Data Model & ER Diagram
+
+```mermaid
+erDiagram
+    ROLE ||--o{ USER : "assigned to"
+    COMPANY ||--o{ JOB : "posts"
+    JOB ||--o{ APPLICATION : "receives"
+    USER ||--o{ APPLICATION : "submits"
+
+    ROLE {
+        bigint id PK
+        varchar name UK
+        varchar description
+        datetime created_at
+        datetime updated_at
+    }
+
+    USER {
+        bigint id PK
+        varchar full_name
+        varchar email UK
+        varchar password
+        varchar phone
+        boolean enabled
+        bigint role_id FK
+        datetime created_at
+        datetime updated_at
+    }
+
+    COMPANY {
+        bigint id PK
+        varchar name UK
+        varchar description
+        varchar website
+        varchar location
+        varchar industry
+        datetime created_at
+        datetime updated_at
+    }
+
+    JOB {
+        bigint id PK
+        varchar title
+        text description
+        varchar location
+        varchar job_type
+        decimal min_salary
+        decimal max_salary
+        boolean active
+        date application_deadline
+        bigint company_id FK
+        datetime created_at
+        datetime updated_at
+    }
+
+    APPLICATION {
+        bigint id PK
+        varchar status
+        text cover_letter
+        varchar resume_url
+        bigint job_id FK
+        bigint user_id FK
+        datetime created_at
+        datetime updated_at
+    }
+```
+
+### Entities Explained Simply
+
+- **Role**: Defines what kind of user someone is in the system (such as a job seeker, recruiter, or admin) so the app knows what actions they are allowed to perform.
+- **User**: Represents a person with an account on the portal, storing their login details, contact info, assigned role, and the job applications they have submitted.
+- **Company**: Represents an organization or employer that creates and manages job postings on the portal.
+- **Job**: Represents an open position posted by a company, including the title, description, location, work type, salary range, and deadline.
+- **Application**: Connects a user to a job they applied for, tracking the application's status (like applied, shortlisted, or hired) along with their cover letter and resume link.
