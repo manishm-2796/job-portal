@@ -34,9 +34,9 @@ CREATE DATABASE IF NOT EXISTS job_portal;
 ### Environment Configuration
 
 Copy `.env.example` to configure custom environment variables if needed:
-- `DB_URL`: JDBC Connection URL (defaults to `jdbc:mysql://localhost:3306/job_portal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC`)
-- `DB_USER`: Database username (defaults to `root`)
-- `DB_PASSWORD`: Database password (defaults to `root`)
+- `DB_URL`: JDBC connection URL (default: `jdbc:mysql://localhost:3306/job_portal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC`)
+- `DB_USER`: database username (default: `root`)
+- `DB_PASSWORD`: your MySQL password (required, no default)
 
 ---
 
